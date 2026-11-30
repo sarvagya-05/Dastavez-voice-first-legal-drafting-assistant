@@ -1,0 +1,14 @@
+services:
+  dastavez:
+    build: .
+    container_name: dastavez-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - WHISPER_MODEL_SIZE=${WHISPER_MODEL_SIZE:-small}
+      - WHISPER_DEVICE=${WHISPER_DEVICE:-cpu}
+      - WHISPER_COMPUTE_TYPE=${WHISPER_COMPUTE_TYPE:-int8}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_EXTRACTION_MODEL=${OPENAI_EXTRACTION_MODEL:-gpt-4o-mini}
+    restart: unless-stopped

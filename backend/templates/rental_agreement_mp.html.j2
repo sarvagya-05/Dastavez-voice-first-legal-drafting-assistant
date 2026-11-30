@@ -1,0 +1,117 @@
+<article class="legal-doc" data-doc-type="rental_agreement_mp">
+  <div class="stamp-header-box">
+    <div class="stamp-label">INDIA NON-JUDICIAL / MADHYA PRADESH e-STAMP SPACE</div>
+    <div class="stamp-meta">e-Stamp / Stamp Paper Serial No.: <strong>{{ stamp_duty_e_stamp_no | placeholder("______________________") }}</strong></div>
+  </div>
+
+  <h1 class="doc-title">RENTAL AGREEMENT (11 MONTHS)</h1>
+  <p class="doc-subtitle">(Leave &amp; License / Residential Kirayanama — State of Madhya Pradesh)</p>
+
+  <p class="doc-para">
+    This <strong>Rental Agreement</strong> is made and executed on this
+    <strong>{{ execution_date | placeholder("____/____/20____") }}</strong> at
+    <strong>{{ execution_place | placeholder("________________, Madhya Pradesh") }}</strong>.
+  </p>
+
+  <h2 class="section-heading">BETWEEN</h2>
+  <p class="doc-para">
+    <strong>{{ landlord_name | placeholder("[LANDLORD NAME]") }}</strong>,
+    S/o / W/o / D/o <strong>{{ landlord_father_or_spouse | placeholder("________________") }}</strong>,
+    residing at <strong>{{ landlord_address | placeholder("[LANDLORD ADDRESS]") }}</strong>
+    {% if landlord_id_number %}(ID Ref: <strong>{{ landlord_id_number }}</strong>){% endif %},
+    hereinafter called the <strong>"LANDLORD / FIRST PARTY"</strong> (which expression shall, unless repugnant to the context, include his/her legal heirs, successors, and assigns) of the ONE PART;
+  </p>
+
+  <h2 class="section-heading">AND</h2>
+  <p class="doc-para">
+    <strong>{{ tenant_name | placeholder("[TENANT NAME]") }}</strong>,
+    S/o / W/o / D/o <strong>{{ tenant_father_or_spouse | placeholder("________________") }}</strong>,
+    permanently residing at <strong>{{ tenant_address | placeholder("[TENANT PERMANENT ADDRESS]") }}</strong>
+    {% if tenant_id_number %}(ID Ref: <strong>{{ tenant_id_number }}</strong>){% endif %},
+    hereinafter called the <strong>"TENANT / SECOND PARTY"</strong> (which expression shall, unless repugnant to the context, include his/her legal heirs and permitted assigns) of the OTHER PART.
+  </p>
+
+  <p class="doc-para">
+    <strong>WHEREAS</strong> the Landlord is the lawful owner and in possession of the residential premises described as
+    <strong>{{ property_description | placeholder("Residential Premises") }}</strong> situated at
+    <strong>{{ property_address | placeholder("[RENTED PROPERTY ADDRESS, MADHYA PRADESH]") }}</strong>
+    (hereinafter referred to as the <strong>"Demised Premises"</strong>), and has agreed to let out the same to the Tenant strictly for residential purposes on the following mutually agreed terms and conditions:
+  </p>
+
+  <ol class="clause-list">
+    <li>
+      <strong>Tenure (11 Months):</strong> That the tenancy shall be for a fixed period of <strong>11 (Eleven) Months</strong>
+      commencing from <strong>{{ lease_start_date | placeholder("____/____/20____") }}</strong> and ending on
+      <strong>{{ lease_end_date | placeholder("____/____/20____") }}</strong>. Being a lease for a term not exceeding one year, it is exempt from compulsory registration under Section 17(1)(d) of the Registration Act, 1908.
+    </li>
+    <li>
+      <strong>Monthly Rent (Kiraya):</strong> That the Tenant shall pay to the Landlord a monthly rent of
+      {% if monthly_rent_inr is not none %}
+        <strong>&#8377; {{ monthly_rent_inr | format_inr }}/- ({{ monthly_rent_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [________]/- (Rupees ________________ Only)</strong>
+      {% endif %}
+      on or before the <strong>{{ rent_due_day }}th day</strong> of each English calendar month in advance, exclusive of electricity, water, and society maintenance charges.
+    </li>
+    <li>
+      <strong>Refundable Security Deposit (Amanat):</strong> That the Tenant has paid an interest-free refundable security deposit of
+      {% if security_deposit_inr is not none %}
+        <strong>&#8377; {{ security_deposit_inr | format_inr }}/- ({{ security_deposit_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [________]/- (Rupees ________________ Only)</strong>
+      {% endif %}
+      to the Landlord, which shall be refunded at the time of handing over peaceful vacant possession of the Demised Premises after deducting any unpaid rent, utility arrears, or damages beyond normal wear and tear.
+    </li>
+    <li>
+      <strong>Permitted Use:</strong> That the Tenant shall use the Demised Premises strictly for bonafide residential purposes for self and family members and shall not carry on any commercial, illegal, or hazardous activity, nor sublet, assign, or part with possession of the premises in whole or in part without prior written consent of the Landlord.
+    </li>
+    <li>
+      <strong>Utilities &amp; Maintenance:</strong> That the Tenant shall pay actual electricity and water bills as per meter readings and keep the premises in clean and habitable condition. Minor day-to-day repairs shall be borne by the Tenant, while major structural repairs shall be the responsibility of the Landlord.
+    </li>
+    <li>
+      <strong>No Structural Alterations:</strong> That the Tenant shall not make any permanent structural additions or alterations in the Demised Premises without prior written permission of the Landlord.
+    </li>
+    <li>
+      <strong>Inspection:</strong> That the Landlord or his/her authorized representative shall have the right to inspect the Demised Premises at reasonable daytime hours with prior intimation to the Tenant.
+    </li>
+    <li>
+      <strong>Termination &amp; Notice Period:</strong> That either party may terminate this Agreement prior to the expiry of the 11-month term by serving at least <strong>{{ notice_period_months }} month(s)</strong> prior written notice to the other party (or rent in lieu thereof).
+    </li>
+    <li>
+      <strong>Police Verification &amp; Jurisdiction:</strong> That the Tenant shall cooperate with mandatory tenant police verification under local Madhya Pradesh Police guidelines. All disputes arising out of this Agreement shall be subject to the exclusive jurisdiction of competent Civil Courts at <strong>{{ execution_place | placeholder("Madhya Pradesh") }}</strong>.
+    </li>
+  </ol>
+
+  <p class="doc-para">
+    <strong>IN WITNESS WHEREOF</strong>, both parties have set their respective hands to this Rental Agreement on the day, month, and year first written above in the presence of the following witnesses.
+  </p>
+
+  <div class="signature-grid">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">LANDLORD (FIRST PARTY)</div>
+      <div class="sig-name">{{ landlord_name | placeholder("________________") }}</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">TENANT (SECOND PARTY)</div>
+      <div class="sig-name">{{ tenant_name | placeholder("________________") }}</div>
+    </div>
+  </div>
+
+  <div class="witness-section">
+    <h3 class="witness-heading">WITNESSES:</h3>
+    <div class="signature-grid">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">1. Witness Signature</div>
+        <div class="sig-name">Name: {{ witness_1_name | placeholder("________________") }}</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">2. Witness Signature</div>
+        <div class="sig-name">Name: {{ witness_2_name | placeholder("________________") }}</div>
+      </div>
+    </div>
+  </div>
+</article>

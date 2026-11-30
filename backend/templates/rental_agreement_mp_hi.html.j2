@@ -1,0 +1,117 @@
+<article class="legal-doc" data-doc-type="rental_agreement_mp" lang="hi">
+  <div class="stamp-header-box">
+    <div class="stamp-label">भारत गैर-न्यायिक / मध्य प्रदेश ई-स्टाम्प स्थान</div>
+    <div class="stamp-meta">ई-स्टाम्प / स्टाम्प पेपर क्रमांक: <strong>{{ stamp_duty_e_stamp_no | placeholder("______________________") }}</strong></div>
+  </div>
+
+  <h1 class="doc-title">किरायानामा (11 माह का आवासीय किराया अनुबंध)</h1>
+  <p class="doc-subtitle">(लीव एण्ड लाइसेंस / आवासीय किराया अनुबंध — मध्य प्रदेश राज्य)</p>
+
+  <p class="doc-para">
+    यह <strong>किराया अनुबंध (किरायानामा)</strong> आज दिनांक
+    <strong>{{ execution_date | placeholder("____/____/20____") }}</strong> को स्थान
+    <strong>{{ execution_place | placeholder("________________, मध्य प्रदेश") }}</strong> पर निष्पादित किया गया है।
+  </p>
+
+  <h2 class="section-heading">प्रथम पक्ष (मकान मालिक)</h2>
+  <p class="doc-para">
+    <strong>{{ landlord_name | placeholder("[मकान मालिक का नाम]") }}</strong>,
+    पिता / पति का नाम <strong>{{ landlord_father_or_spouse | placeholder("________________") }}</strong>,
+    निवासी <strong>{{ landlord_address | placeholder("[मकान मालिक का पता]") }}</strong>
+    {% if landlord_id_number %}(पहचान संदर्भ: <strong>{{ landlord_id_number }}</strong>){% endif %},
+    जिन्हें आगे इस अनुबंध में <strong>"मकान मालिक / प्रथम पक्ष"</strong> कहा जाएगा (जिसमें उनके कानूनी उत्तराधिकारी एवं प्रतिनिधि भी शामिल हैं) एक ओर;
+  </p>
+
+  <h2 class="section-heading">तथा द्वितीय पक्ष (किरायेदार)</h2>
+  <p class="doc-para">
+    <strong>{{ tenant_name | placeholder("[किरायेदार का नाम]") }}</strong>,
+    पिता / पति का नाम <strong>{{ tenant_father_or_spouse | placeholder("________________") }}</strong>,
+    स्थायी निवासी <strong>{{ tenant_address | placeholder("[किरायेदार का स्थायी पता]") }}</strong>
+    {% if tenant_id_number %}(पहचान संदर्भ: <strong>{{ tenant_id_number }}</strong>){% endif %},
+    जिन्हें आगे इस अनुबंध में <strong>"किरायेदार / द्वितीय पक्ष"</strong> कहा जाएगा (जिसमें उनके कानूनी उत्तराधिकारी भी शामिल हैं) दूसरी ओर।
+  </p>
+
+  <p class="doc-para">
+    <strong>चूँकि</strong> प्रथम पक्ष (मकान मालिक) आवासीय परिसर
+    <strong>{{ property_description | placeholder("आवासीय परिसर") }}</strong>, स्थित पता
+    <strong>{{ property_address | placeholder("[किराये पर दिए गए परिसर का पता, मध्य प्रदेश]") }}</strong>
+    (जिसे आगे <strong>"किराये का परिसर"</strong> कहा जाएगा) के वैध स्वामी एवं आधिपत्यधारी हैं, तथा उक्त परिसर को केवल आवासीय उपयोग हेतु द्वितीय पक्ष को निम्नलिखित शर्तों पर किराये पर देने हेतु सहमत हुए हैं:
+  </p>
+
+  <ol class="clause-list">
+    <li>
+      <strong>अवधि (11 माह):</strong> यह किरायेदारी दिनांक
+      <strong>{{ lease_start_date | placeholder("____/____/20____") }}</strong> से प्रारंभ होकर दिनांक
+      <strong>{{ lease_end_date | placeholder("____/____/20____") }}</strong> तक कुल <strong>11 (ग्यारह) माह</strong> की निश्चित अवधि के लिए होगी। एक वर्ष से कम अवधि का पट्टा होने के कारण यह पंजीकरण अधिनियम, 1908 की धारा 17(1)(d) के अंतर्गत अनिवार्य पंजीकरण से मुक्त है।
+    </li>
+    <li>
+      <strong>मासिक किराया:</strong> द्वितीय पक्ष प्रथम पक्ष को प्रतिमाह
+      {% if monthly_rent_inr is not none %}
+        <strong>&#8377; {{ monthly_rent_inr | format_inr }}/- ({{ monthly_rent_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [________]/- (रुपये ________________ मात्र)</strong>
+      {% endif %}
+      मासिक किराया प्रत्येक अंग्रेजी माह की <strong>{{ rent_due_day }} तारीख</strong> या उससे पूर्व अग्रिम रूप से अदा करेगा, जिसमें बिजली, पानी एवं सोसायटी रखरखाव शुल्क अलग होंगे।
+    </li>
+    <li>
+      <strong>प्रतिभूति राशि (अमानत / जमानत):</strong> द्वितीय पक्ष ने प्रथम पक्ष के पास ब्याज-रहित वापसी योग्य सुरक्षा राशि (अमानत)
+      {% if security_deposit_inr is not none %}
+        <strong>&#8377; {{ security_deposit_inr | format_inr }}/- ({{ security_deposit_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [________]/- (रुपये ________________ मात्र)</strong>
+      {% endif %}
+      जमा की है, जिसे परिसर का शांतिपूर्ण रिक्त आधिपत्य सौंपते समय बकाया किराया, बिजली/पानी बिल या सामान्य टूट-फूट से अधिक क्षति की राशि घटाकर वापस किया जाएगा।
+    </li>
+    <li>
+      <strong>अनुमत उपयोग:</strong> किरायेदार उक्त परिसर का उपयोग केवल स्वयं एवं परिवार के वैध आवासीय निवास हेतु करेगा तथा किसी भी व्यावसायिक, अवैध या खतरनाक गतिविधि का संचालन नहीं करेगा, न ही मकान मालिक की पूर्व लिखित अनुमति के बिना परिसर को उप-किराये (सब-लेट) पर देगा।
+    </li>
+    <li>
+      <strong>बिजली, पानी एवं रखरखाव:</strong> किरायेदार मीटर रीडिंग के अनुसार वास्तविक बिजली एवं पानी के बिलों का भुगतान समय पर करेगा और परिसर को स्वच्छ एवं रहने योग्य स्थिति में रखेगा। दैनिक छोटे मरम्मत कार्य किरायेदार द्वारा तथा बड़े संरचनात्मक सुधार मकान मालिक द्वारा किए जाएंगे।
+    </li>
+    <li>
+      <strong>संरचनात्मक परिवर्तन पर रोक:</strong> किरायेदार मकान मालिक की पूर्व लिखित अनुमति के बिना परिसर में कोई स्थायी निर्माण या संरचनात्मक तोड़फोड़ नहीं करेगा।
+    </li>
+    <li>
+      <strong>निरीक्षण का अधिकार:</strong> मकान मालिक या उनके अधिकृत प्रतिनिधि को पूर्व सूचना देकर दिन के उचित समय में परिसर का निरीक्षण करने का अधिकार होगा।
+    </li>
+    <li>
+      <strong>समाप्ति एवं नोटिस अवधि:</strong> कोई भी पक्ष 11 माह की अवधि समाप्त होने से पूर्व दूसरे पक्ष को कम से कम <strong>{{ notice_period_months }} माह</strong> का पूर्व लिखित नोटिस (अथवा उसके बदले किराया) देकर यह अनुबंध समाप्त कर सकता है।
+    </li>
+    <li>
+      <strong>पुलिस सत्यापन एवं न्यायिक क्षेत्राधिकार:</strong> किरायेदार मध्य प्रदेश पुलिस के निर्देशानुसार अनिवार्य किरायेदार पुलिस सत्यापन में पूर्ण सहयोग करेगा। इस अनुबंध से उत्पन्न सभी विवादों का न्यायिक क्षेत्राधिकार <strong>{{ execution_place | placeholder("मध्य प्रदेश") }}</strong> के सक्षम दीवानी न्यायालयों के अधीन होगा।
+    </li>
+  </ol>
+
+  <p class="doc-para">
+    <strong>साक्ष्य स्वरूप</strong>, दोनों पक्षों ने निम्नलिखित साक्षियों की उपस्थिति में ऊपर वर्णित तिथि एवं स्थान पर इस किराया अनुबंध पर अपने-अपने हस्ताक्षर किए हैं।
+  </p>
+
+  <div class="signature-grid">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">मकान मालिक (प्रथम पक्ष)</div>
+      <div class="sig-name">{{ landlord_name | placeholder("________________") }}</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">किरायेदार (द्वितीय पक्ष)</div>
+      <div class="sig-name">{{ tenant_name | placeholder("________________") }}</div>
+    </div>
+  </div>
+
+  <div class="witness-section">
+    <h3 class="witness-heading">साक्षीगण (गवाह):</h3>
+    <div class="signature-grid">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">1. प्रथम साक्षी हस्ताक्षर</div>
+        <div class="sig-name">नाम: {{ witness_1_name | placeholder("________________") }}</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">2. द्वितीय साक्षी हस्ताक्षर</div>
+        <div class="sig-name">नाम: {{ witness_2_name | placeholder("________________") }}</div>
+      </div>
+    </div>
+  </div>
+</article>

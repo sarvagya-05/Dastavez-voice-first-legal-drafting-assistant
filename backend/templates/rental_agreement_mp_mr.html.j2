@@ -1,0 +1,117 @@
+<article class="legal-doc" data-doc-type="rental_agreement_mp" lang="mr">
+  <div class="stamp-header-box">
+    <div class="stamp-label">भारत गैर-न्यायिक / मध्य प्रदेश ई-स्टॅम्प जागा</div>
+    <div class="stamp-meta">ई-स्टॅम्प / मुद्रांक क्रमांक: <strong>{{ stamp_duty_e_stamp_no | placeholder("______________________") }}</strong></div>
+  </div>
+
+  <h1 class="doc-title">भाडेकरार (११ महिन्यांचा निवासी भाडेकरार)</h1>
+  <p class="doc-subtitle">(लिव्ह अँड लायसन्स / निवासी भाडेकरार — मध्य प्रदेश राज्य नमुना)</p>
+
+  <p class="doc-para">
+    हा <strong>निवासी भाडेकरार</strong> आज दिनांक
+    <strong>{{ execution_date | placeholder("____/____/20____") }}</strong> रोजी ठिकाण
+    <strong>{{ execution_place | placeholder("________________, मध्य प्रदेश") }}</strong> येथे निष्पादित करण्यात येत आहे.
+  </p>
+
+  <h2 class="section-heading">प्रथम पक्ष (घरमालक)</h2>
+  <p class="doc-para">
+    <strong>{{ landlord_name | placeholder("[घरमालकाचे नाव]") }}</strong>,
+    वडील / पतीचे नाव <strong>{{ landlord_father_or_spouse | placeholder("________________") }}</strong>,
+    राहणार <strong>{{ landlord_address | placeholder("[घरमालकाचा पत्ता]") }}</strong>
+    {% if landlord_id_number %}(ओळखपत्र संदर्भ: <strong>{{ landlord_id_number }}</strong>){% endif %},
+    यांना या करारात पुढे <strong>"घरमालक / प्रथम पक्ष"</strong> असे संबोधले जाईल (त्यांचे कायदेशीर वारस व प्रतिनिधींसह) एका बाजूला;
+  </p>
+
+  <h2 class="section-heading">आणि द्वितीय पक्ष (भाडेकरू)</h2>
+  <p class="doc-para">
+    <strong>{{ tenant_name | placeholder("[भाडेकरूचे नाव]") }}</strong>,
+    वडील / पतीचे नाव <strong>{{ tenant_father_or_spouse | placeholder("________________") }}</strong>,
+    कायमचा पत्ता <strong>{{ tenant_address | placeholder("[भाडेकरूचा कायमचा पत्ता]") }}</strong>
+    {% if tenant_id_number %}(ओळखपत्र संदर्भ: <strong>{{ tenant_id_number }}</strong>){% endif %},
+    यांना या करारात पुढे <strong>"भाडेकरू / द्वितीय पक्ष"</strong> असे संबोधले जाईल (त्यांच्या कायदेशीर वारसांसह) दुसऱ्या बाजूला.
+  </p>
+
+  <p class="doc-para">
+    <strong>ज्या अर्थी</strong> घरमालक हे निवासी मिळकत
+    <strong>{{ property_description | placeholder("निवासी मिळकत") }}</strong>, पत्ता
+    <strong>{{ property_address | placeholder("[भाड्याने दिलेल्या जागेचा पत्ता, मध्य प्रदेश]") }}</strong>
+    (यापुढे <strong>"भाड्याची जागा"</strong> असा उल्लेख) चे कायदेशीर मालक व ताबेदार आहेत, आणि सदर जागा केवळ निवासाच्या कारणासाठी द्वितीय पक्षास खालील अटी व शर्तींवर भाड्याने देण्यास सहमत झाले आहेत:
+  </p>
+
+  <ol class="clause-list">
+    <li>
+      <strong>कालावधी (११ महिने):</strong> हा भाडेकरार दिनांक
+      <strong>{{ lease_start_date | placeholder("____/____/20____") }}</strong> पासून दिनांक
+      <strong>{{ lease_end_date | placeholder("____/____/20____") }}</strong> पर्यंत निश्चित <strong>११ (अकरा) महिन्यांच्या</strong> कालावधीसाठी राहील. एक वर्षापेक्षा कमी कालावधीचा करार असल्याने नोंदणी अधिनियम, १९०८ च्या कलम १७(१)(d) अन्वये अनिवार्य नोंदणीतून सवलत आहे.
+    </li>
+    <li>
+      <strong>मासिक भाडे:</strong> भाडेकरूने घरमालकास दरमहा
+      {% if monthly_rent_inr is not none %}
+        <strong>&#8377; {{ monthly_rent_inr | format_inr }}/- ({{ monthly_rent_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [________]/- (रुपये ________________ फक्त)</strong>
+      {% endif %}
+      मासिक भाडे प्रत्येक इंग्रजी महिन्याच्या <strong>{{ rent_due_day }} तारखेपर्यंत</strong> आगाऊ अदा करावे. यामध्ये वीज, पाणी व सोसायटी देखभाल शुल्क वेगळे राहतील.
+    </li>
+    <li>
+      <strong>परतावा अनामत रक्कम (डिपॉझिट):</strong> भाडेकरूने घरमालकाकडे बिनव्याजी परतावा अनामत रक्कम
+      {% if security_deposit_inr is not none %}
+        <strong>&#8377; {{ security_deposit_inr | format_inr }}/- ({{ security_deposit_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [________]/- (रुपये ________________ फक्त)</strong>
+      {% endif %}
+      जमा केली आहे. सदर रक्कम जागेचा शांततापूर्ण रिकामा ताबा परत देताना थकित भाडे, वीज/पाणी देयके किंवा सामान्य झीज व्यतिरिक्त नुकसान वजा करून परत केली जाईल.
+    </li>
+    <li>
+      <strong>अनुमत वापर:</strong> भाडेकरूने सदर जागेचा वापर केवळ स्वतःच्या व कुटुंबाच्या निवासी राहण्यासाठीच करावा; कोणताही व्यावसायिक, बेकायदेशीर किंवा धोकादायक वापर करू नये, तसेच घरमालकाच्या पूर्व लेखी परवानगीशिवाय जागा पोटभाड्याने (सब-लेट) देऊ नये.
+    </li>
+    <li>
+      <strong>वीज, पाणी व देखभाल:</strong> भाडेकरूने मीटरप्रमाणे वीज व पाण्याची बिले वेळेत भरावीत व जागा स्वच्छ आणि सुस्थितीत ठेवावी. किरकोळ दैनंदिन दुरुस्ती भाडेकरूने तर मोठी बांधकामविषयक दुरुस्ती घरमालकाने करावी.
+    </li>
+    <li>
+      <strong>बांधकामातील बदलास बंदी:</strong> घरमालकाच्या पूर्व लेखी परवानगीशिवाय भाडेकरूने जागेत कोणतेही कायमस्वरूपी बांधकाम किंवा संरचनात्मक बदल करू नयेत.
+    </li>
+    <li>
+      <strong>तपासणीचा अधिकार:</strong> घरमालक किंवा त्यांचे अधिकृत प्रतिनिधी पूर्वसूचना देऊन दिवसाच्या योग्य वेळेत जागेची पाहणी करू शकतील.
+    </li>
+    <li>
+      <strong>करार समाप्ती व नोटीस कालावधी:</strong> ११ महिन्यांचा कालावधी पूर्ण होण्यापूर्वी कोणताही पक्ष दुसऱ्या पक्षास किमान <strong>{{ notice_period_months }} महिन्यांची</strong> पूर्व लेखी नोटीस (किंवा त्याऐवजी भाडे) देऊन हा करार संपुष्टात आणू शकतो.
+    </li>
+    <li>
+      <strong>पोलीस पडताळणी व न्यायक्षेत्र:</strong> भाडेकरूने मध्य प्रदेश पोलिसांच्या नियमांनुसार अनिवार्य पोलीस पडताळणीस सहकार्य करावे. या करारासंदर्भातील सर्व वाद <strong>{{ execution_place | placeholder("मध्य प्रदेश") }}</strong> येथील सक्षम दिवाणी न्यायालयांच्या कार्यक्षेत्रात राहतील.
+    </li>
+  </ol>
+
+  <p class="doc-para">
+    <strong>या साक्षीने</strong>, दोन्ही पक्षांनी खालील साक्षीदारांच्या समक्ष वरील दिनांक व ठिकाणी या भाडेकरारावर स्वाक्षरी केली आहे.
+  </p>
+
+  <div class="signature-grid">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">घरमालक (प्रथम पक्ष)</div>
+      <div class="sig-name">{{ landlord_name | placeholder("________________") }}</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">भाडेकरू (द्वितीय पक्ष)</div>
+      <div class="sig-name">{{ tenant_name | placeholder("________________") }}</div>
+    </div>
+  </div>
+
+  <div class="witness-section">
+    <h3 class="witness-heading">साक्षीदार:</h3>
+    <div class="signature-grid">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">१. प्रथम साक्षीदार स्वाक्षरी</div>
+        <div class="sig-name">नाव: {{ witness_1_name | placeholder("________________") }}</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">२. द्वितीय साक्षीदार स्वाक्षरी</div>
+        <div class="sig-name">नाव: {{ witness_2_name | placeholder("________________") }}</div>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,167 @@
+<article class="legal-doc" data-doc-type="sale_deed_mp">
+  <div class="stamp-header-box">
+    <div class="stamp-label">MP SAMPADA e-STAMP / SUB-REGISTRAR PRESENTATION HEADER</div>
+    <div class="stamp-meta">
+      Stamp Duty Paid:
+      {% if stamp_duty_inr is not none %}
+        <strong>&#8377; {{ stamp_duty_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      &nbsp;|&nbsp; Registration Fee:
+      {% if registration_fee_inr is not none %}
+        <strong>&#8377; {{ registration_fee_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+    </div>
+  </div>
+
+  <h1 class="doc-title">DEED OF ABSOLUTE SALE (VIKRAY PATRA)</h1>
+  <p class="doc-subtitle">(Executed under the Transfer of Property Act, 1882 — State of Madhya Pradesh)</p>
+
+  <p class="doc-para">
+    This <strong>Deed of Absolute Sale</strong> is made and executed on this
+    <strong>{{ execution_date | placeholder("____/____/20____") }}</strong> at
+    <strong>{{ execution_place | placeholder("________________, Madhya Pradesh") }}</strong>.
+  </p>
+
+  <h2 class="section-heading">BETWEEN</h2>
+  <p class="doc-para">
+    <strong>{{ seller_name | placeholder("[SELLER / VIKRETA NAME]") }}</strong>,
+    aged about <strong>{{ seller_age | placeholder("____") }}</strong> years,
+    S/o / W/o / D/o <strong>{{ seller_father_or_spouse | placeholder("________________") }}</strong>,
+    residing at <strong>{{ seller_address | placeholder("[SELLER ADDRESS]") }}</strong>
+    {% if seller_pan_or_id %}(PAN / ID Ref: <strong>{{ seller_pan_or_id }}</strong>){% endif %},
+    hereinafter called the <strong>"VENDOR / SELLER (VIKRETA)"</strong> (which expression shall, unless repugnant to the context, include his/her heirs, executors, administrators, and legal representatives) of the ONE PART;
+  </p>
+
+  <h2 class="section-heading">AND</h2>
+  <p class="doc-para">
+    <strong>{{ buyer_name | placeholder("[BUYER / KRETA NAME]") }}</strong>,
+    aged about <strong>{{ buyer_age | placeholder("____") }}</strong> years,
+    S/o / W/o / D/o <strong>{{ buyer_father_or_spouse | placeholder("________________") }}</strong>,
+    residing at <strong>{{ buyer_address | placeholder("[BUYER ADDRESS]") }}</strong>
+    {% if buyer_pan_or_id %}(PAN / ID Ref: <strong>{{ buyer_pan_or_id }}</strong>){% endif %},
+    hereinafter called the <strong>"VENDEE / PURCHASER (KRETA)"</strong> (which expression shall, unless repugnant to the context, include his/her heirs, successors, and assigns) of the OTHER PART.
+  </p>
+
+  <p class="doc-para">
+    <strong>WHEREAS</strong> the Vendor is the sole, absolute, and lawful owner in peaceful physical possession of the immovable property more fully described in the <strong>Schedule of Property</strong> written hereunder, free from all encumbrances, mortgages, liens, attachments, or prior agreements, and has agreed to sell, transfer, and convey the same unto the Vendee for a total sale consideration of
+    {% if sale_consideration_inr is not none %}
+      <strong>&#8377; {{ sale_consideration_inr | format_inr }}/- ({{ sale_consideration_inr | inr_to_words }})</strong>.
+    {% else %}
+      <strong>&#8377; [____________]/- (Rupees ________________ Only)</strong>.
+    {% endif %}
+  </p>
+
+  <h2 class="section-heading">NOW THIS DEED WITNESSETH AS FOLLOWS:</h2>
+  <ol class="clause-list">
+    <li>
+      <strong>Conveyance of Title:</strong> That in pursuance of the aforesaid agreement and in consideration of the total sum of
+      {% if sale_consideration_inr is not none %}
+        <strong>&#8377; {{ sale_consideration_inr | format_inr }}/- ({{ sale_consideration_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [____________]/-</strong>
+      {% endif %}
+      paid by the Vendee to the Vendor, the Vendor hereby sells, conveys, transfers, and assigns all right, title, ownership, and interest in the Scheduled Property unto the Vendee absolutely and forever.
+    </li>
+    <li>
+      <strong>Receipt of Consideration:</strong> That out of the total sale consideration, the Vendor acknowledges receipt of
+      {% if advance_paid_inr is not none %}
+        <strong>&#8377; {{ advance_paid_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      as earnest/advance money (Bayana) and the balance sum of
+      {% if balance_paid_inr is not none %}
+        <strong>&#8377; {{ balance_paid_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      {% if payment_mode_details %}
+        via <strong>{{ payment_mode_details }}</strong>,
+      {% endif %}
+      making full and final payment with no balance remaining due.
+    </li>
+    <li>
+      <strong>Delivery of Possession:</strong> That the Vendor has this day delivered actual, vacant, and peaceful physical possession of the Scheduled Property along with all original title deeds and revenue records to the Vendee.
+    </li>
+    <li>
+      <strong>Covenant Against Encumbrances &amp; Indemnity:</strong> That the Vendor assures the Vendee that the Scheduled Property is free from all prior sales, gifts, mortgages, court attachments, or tax arrears, and undertakes to indemnify the Vendee against any loss or claim arising out of any defect in the Vendor's title prior to the date of this Deed.
+    </li>
+    <li>
+      <strong>Mutation (Namantaran) &amp; Taxes:</strong> That all municipal taxes, property taxes, and electricity dues up to the date of execution shall be borne by the Vendor, and thereafter by the Vendee. The Vendee shall be entitled to apply for mutation (Namantaran) in the records of the concerned Municipal Corporation / Revenue Tehsil in Madhya Pradesh.
+    </li>
+  </ol>
+
+  <h2 class="section-heading">SCHEDULE OF PROPERTY (SAMPATTI KA VIVRAN)</h2>
+  <table class="schedule-table">
+    <tbody>
+      <tr>
+        <th>Property Description</th>
+        <td>{{ property_description | placeholder("[Plot / House / Land Description]") }}</td>
+      </tr>
+      <tr>
+        <th>Khasra / Survey / Plot No.</th>
+        <td>{{ khasra_or_plot_number | placeholder("[Khasra / Plot No.]") }}</td>
+      </tr>
+      <tr>
+        <th>Area (Rakba)</th>
+        <td>
+          {% if area_sqft is not none %}
+            {{ area_sqft }} Sq. Ft.
+          {% else %}
+            [________] Sq. Ft.
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>Tehsil &amp; District</th>
+        <td>{{ tehsil_and_district | placeholder("[Tehsil &amp; District, Madhya Pradesh]") }}</td>
+      </tr>
+      <tr>
+        <th>Boundaries (Chauhaddi)</th>
+        <td>
+          <strong>North (Uttar):</strong> {{ boundary_north | placeholder("________") }} &nbsp;|&nbsp;
+          <strong>South (Dakshin):</strong> {{ boundary_south | placeholder("________") }}<br />
+          <strong>East (Purv):</strong> {{ boundary_east | placeholder("________") }} &nbsp;|&nbsp;
+          <strong>West (Pashchim):</strong> {{ boundary_west | placeholder("________") }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="doc-para">
+    <strong>IN WITNESS WHEREOF</strong>, the Vendor and the Vendee have signed and executed this Sale Deed on the date and place first mentioned above in the presence of the attesting witnesses.
+  </p>
+
+  <div class="signature-grid">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">VENDOR / SELLER (VIKRETA)</div>
+      <div class="sig-name">{{ seller_name | placeholder("________________") }}</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">VENDEE / PURCHASER (KRETA)</div>
+      <div class="sig-name">{{ buyer_name | placeholder("________________") }}</div>
+    </div>
+  </div>
+
+  <div class="witness-section">
+    <h3 class="witness-heading">ATTESTING WITNESSES:</h3>
+    <div class="signature-grid">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">1. Witness Signature</div>
+        <div class="sig-name">Name: {{ witness_1_name | placeholder("________________") }}</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">2. Witness Signature</div>
+        <div class="sig-name">Name: {{ witness_2_name | placeholder("________________") }}</div>
+      </div>
+    </div>
+  </div>
+</article>

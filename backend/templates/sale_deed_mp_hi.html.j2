@@ -1,0 +1,168 @@
+<article class="legal-doc" data-doc-type="sale_deed_mp" lang="hi">
+  <div class="stamp-header-box">
+    <div class="stamp-label">मध्य प्रदेश सम्पदा ई-स्टाम्प / उप-पंजीयक प्रस्तुति शीर्ष</div>
+    <div class="stamp-meta">
+      स्टाम्प शुल्क (मुद्रांक):
+      {% if stamp_duty_inr is not none %}
+        <strong>&#8377; {{ stamp_duty_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      &nbsp;|&nbsp; पंजीयन शुल्क:
+      {% if registration_fee_inr is not none %}
+        <strong>&#8377; {{ registration_fee_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+    </div>
+  </div>
+
+  <h1 class="doc-title">संपूर्ण विक्रय पत्र (बैनामा)</h1>
+  <p class="doc-subtitle">(संपत्ति अंतरण अधिनियम, 1882 के अंतर्गत निष्पादित — मध्य प्रदेश राज्य)</p>
+
+  <p class="doc-para">
+    यह <strong>संपूर्ण विक्रय पत्र (बैनामा)</strong> आज दिनांक
+    <strong>{{ execution_date | placeholder("____/____/20____") }}</strong> को स्थान
+    <strong>{{ execution_place | placeholder("________________, मध्य प्रदेश") }}</strong> पर निष्पादित किया गया है।
+  </p>
+
+  <h2 class="section-heading">विक्रेता पक्ष</h2>
+  <p class="doc-para">
+    <strong>{{ seller_name | placeholder("[विक्रेता का नाम]") }}</strong>,
+    आयु लगभग <strong>{{ seller_age | placeholder("____") }}</strong> वर्ष,
+    पिता / पति का नाम <strong>{{ seller_father_or_spouse | placeholder("________________") }}</strong>,
+    निवासी <strong>{{ seller_address | placeholder("[विक्रेता का पता]") }}</strong>
+    {% if seller_pan_or_id %}(पैन / पहचान संदर्भ: <strong>{{ seller_pan_or_id }}</strong>){% endif %},
+    जिन्हें आगे इस विलेख में <strong>"विक्रेता"</strong> कहा जाएगा (जिसमें उनके उत्तराधिकारी, निष्पादक एवं कानूनी प्रतिनिधि शामिल हैं) एक ओर;
+  </p>
+
+  <h2 class="section-heading">तथा क्रेता पक्ष</h2>
+  <p class="doc-para">
+    <strong>{{ buyer_name | placeholder("[क्रेता का नाम]") }}</strong>,
+    आयु लगभग <strong>{{ buyer_age | placeholder("____") }}</strong> वर्ष,
+    पिता / पति का नाम <strong>{{ buyer_father_or_spouse | placeholder("________________") }}</strong>,
+    निवासी <strong>{{ buyer_address | placeholder("[क्रेता का पता]") }}</strong>
+    {% if buyer_pan_or_id %}(पैन / पहचान संदर्भ: <strong>{{ buyer_pan_or_id }}</strong>){% endif %},
+    जिन्हें आगे इस विलेख में <strong>"क्रेता"</strong> कहा जाएगा (जिसमें उनके उत्तराधिकारी एवं अभिहस्तांकिती शामिल हैं) दूसरी ओर।
+  </p>
+
+  <p class="doc-para">
+    <strong>चूँकि</strong> विक्रेता नीचे <strong>संपत्ति के विवरण (अनुसूची)</strong> में वर्णित अचल संपत्ति के एकमात्र, पूर्ण एवं वैध स्वामी तथा शांतिपूर्ण भौतिक आधिपत्यधारी हैं, जो समस्त ऋणभार, बंधक, ग्रहणाधिकार, कुर्की अथवा पूर्व अनुबंध से सर्वथा मुक्त है, और विक्रेता ने उक्त संपत्ति को कुल विक्रय मूल्य
+    {% if sale_consideration_inr is not none %}
+      <strong>&#8377; {{ sale_consideration_inr | format_inr }}/- ({{ sale_consideration_inr | inr_to_words }})</strong>
+    {% else %}
+      <strong>&#8377; [____________]/- (रुपये ________________ मात्र)</strong>
+    {% endif %}
+    में क्रेता को विक्रय, अंतरण एवं हस्तांतरण करने का निश्चय किया है।
+  </p>
+
+  <h2 class="section-heading">अतः यह विक्रय पत्र निम्नलिखित प्रमाणित करता है:</h2>
+  <ol class="clause-list">
+    <li>
+      <strong>स्वत्व का अंतरण:</strong> उपर्युक्त सहमति के अनुसरण में तथा कुल प्रतिफल राशि
+      {% if sale_consideration_inr is not none %}
+        <strong>&#8377; {{ sale_consideration_inr | format_inr }}/- ({{ sale_consideration_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [____________]/-</strong>
+      {% endif %}
+      प्राप्त कर विक्रेता अनुसूचित संपत्ति के समस्त स्वामित्व, हक, अधिकार एवं हित क्रेता के पक्ष में पूर्णतः एवं सदैव के लिए विक्रय व हस्तांतरित करते हैं।
+    </li>
+    <li>
+      <strong>विक्रय प्रतिफल की प्राप्ति:</strong> कुल विक्रय मूल्य में से विक्रेता ने अग्रिम / बयाना राशि के रूप में
+      {% if advance_paid_inr is not none %}
+        <strong>&#8377; {{ advance_paid_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      तथा शेष राशि
+      {% if balance_paid_inr is not none %}
+        <strong>&#8377; {{ balance_paid_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      {% if payment_mode_details %}
+        (भुगतान माध्यम: <strong>{{ payment_mode_details }}</strong>)
+      {% endif %}
+      पूर्ण एवं अंतिम रूप से प्राप्त करना स्वीकार किया है तथा अब कोई राशि शेष नहीं है।
+    </li>
+    <li>
+      <strong>आधिपत्य की सुपुर्दगी:</strong> विक्रेता ने आज अनुसूचित संपत्ति का वास्तविक, रिक्त एवं शांतिपूर्ण भौतिक आधिपत्य तथा समस्त मूल स्वामित्व अभिलेख क्रेता को सौंप दिए हैं।
+    </li>
+    <li>
+      <strong>भार-मुक्त स्वत्व एवं क्षतिपूर्ति वचन:</strong> विक्रेता क्रेता को आश्वस्त करते हैं कि अनुसूचित संपत्ति पूर्व विक्रय, दान, बंधक, न्यायालयीन कुर्की या कर बकाया से मुक्त है, तथा इस विलेख की तिथि से पूर्व किसी स्वत्व दोष से उत्पन्न हानि की क्षतिपूर्ति का उत्तरदायित्व विक्रेता का होगा।
+    </li>
+    <li>
+      <strong>नामांतरण एवं कर:</strong> निष्पादन तिथि तक के समस्त नगर निगम / संपत्ति कर एवं बिजली देयकों का भुगतान विक्रेता द्वारा तथा तत्पश्चात क्रेता द्वारा किया जाएगा। क्रेता मध्य प्रदेश के संबंधित नगर निगम / राजस्व तहसील अभिलेखों में नामांतरण कराने के अधिकारी होंगे।
+    </li>
+  </ol>
+
+  <h2 class="section-heading">संपत्ति का विवरण (अनुसूची)</h2>
+  <table class="schedule-table">
+    <tbody>
+      <tr>
+        <th>संपत्ति विवरण</th>
+        <td>{{ property_description | placeholder("[प्लॉट / मकान / भूमि का विवरण]") }}</td>
+      </tr>
+      <tr>
+        <th>खसरा / सर्वे / प्लॉट क्रमांक</th>
+        <td>{{ khasra_or_plot_number | placeholder("[खसरा / प्लॉट क्रमांक]") }}</td>
+      </tr>
+      <tr>
+        <th>क्षेत्रफल (रकबा)</th>
+        <td>
+          {% if area_sqft is not none %}
+            {{ area_sqft }} वर्ग फुट (Sq. Ft.)
+          {% else %}
+            [________] वर्ग फुट
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>तहसील एवं जिला</th>
+        <td>{{ tehsil_and_district | placeholder("[तहसील एवं जिला, मध्य प्रदेश]") }}</td>
+      </tr>
+      <tr>
+        <th>चतुःसीमा (चौहद्दी)</th>
+        <td>
+          <strong>उत्तर:</strong> {{ boundary_north | placeholder("________") }} &nbsp;|&nbsp;
+          <strong>दक्षिण:</strong> {{ boundary_south | placeholder("________") }}<br />
+          <strong>पूर्व:</strong> {{ boundary_east | placeholder("________") }} &nbsp;|&nbsp;
+          <strong>पश्चिम:</strong> {{ boundary_west | placeholder("________") }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="doc-para">
+    <strong>साक्ष्य स्वरूप</strong>, विक्रेता एवं क्रेता ने साक्षियों की उपस्थिति में ऊपर लिखित दिनांक एवं स्थान पर इस विक्रय पत्र पर अपने-अपने हस्ताक्षर किए हैं।
+  </p>
+
+  <div class="signature-grid">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">विक्रेता के हस्ताक्षर</div>
+      <div class="sig-name">{{ seller_name | placeholder("________________") }}</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">क्रेता के हस्ताक्षर</div>
+      <div class="sig-name">{{ buyer_name | placeholder("________________") }}</div>
+    </div>
+  </div>
+
+  <div class="witness-section">
+    <h3 class="witness-heading">साक्षीगण:</h3>
+    <div class="signature-grid">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">1. प्रथम साक्षी हस्ताक्षर</div>
+        <div class="sig-name">नाम: {{ witness_1_name | placeholder("________________") }}</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">2. द्वितीय साक्षी हस्ताक्षर</div>
+        <div class="sig-name">नाम: {{ witness_2_name | placeholder("________________") }}</div>
+      </div>
+    </div>
+  </div>
+</article>

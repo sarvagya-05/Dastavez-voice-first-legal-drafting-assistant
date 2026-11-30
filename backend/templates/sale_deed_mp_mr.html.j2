@@ -1,0 +1,168 @@
+<article class="legal-doc" data-doc-type="sale_deed_mp" lang="mr">
+  <div class="stamp-header-box">
+    <div class="stamp-label">मध्य प्रदेश सम्पदा ई-स्टॅम्प / दुय्यम निबंधक सादरीकरण शीर्ष</div>
+    <div class="stamp-meta">
+      मुद्रांक शुल्क:
+      {% if stamp_duty_inr is not none %}
+        <strong>&#8377; {{ stamp_duty_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      &nbsp;|&nbsp; नोंदणी शुल्क:
+      {% if registration_fee_inr is not none %}
+        <strong>&#8377; {{ registration_fee_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+    </div>
+  </div>
+
+  <h1 class="doc-title">संपूर्ण खरेदीखत (विक्री पत्र)</h1>
+  <p class="doc-subtitle">(मालमत्ता हस्तांतरण अधिनियम, १८८२ अन्वये निष्पादित — मध्य प्रदेश राज्य)</p>
+
+  <p class="doc-para">
+    हे <strong>संपूर्ण खरेदीखत (विक्री पत्र)</strong> आज दिनांक
+    <strong>{{ execution_date | placeholder("____/____/20____") }}</strong> रोजी ठिकाण
+    <strong>{{ execution_place | placeholder("________________, मध्य प्रदेश") }}</strong> येथे निष्पादित करण्यात येत आहे.
+  </p>
+
+  <h2 class="section-heading">विक्रेता पक्ष (लिहून देणार)</h2>
+  <p class="doc-para">
+    <strong>{{ seller_name | placeholder("[विक्रेत्याचे नाव]") }}</strong>,
+    वय अंदाजे <strong>{{ seller_age | placeholder("____") }}</strong> वर्षे,
+    वडील / पतीचे नाव <strong>{{ seller_father_or_spouse | placeholder("________________") }}</strong>,
+    राहणार <strong>{{ seller_address | placeholder("[विक्रेत्याचा पत्ता]") }}</strong>
+    {% if seller_pan_or_id %}(पॅन / ओळख संदर्भ: <strong>{{ seller_pan_or_id }}</strong>){% endif %},
+    यांना या दस्तऐवजात पुढे <strong>"विक्रेता"</strong> असे संबोधले जाईल (त्यांचे वारस व कायदेशीर प्रतिनिधींसह) एका बाजूला;
+  </p>
+
+  <h2 class="section-heading">आणि खरेदीदार पक्ष (लिहून घेणार)</h2>
+  <p class="doc-para">
+    <strong>{{ buyer_name | placeholder("[खरेदीदाराचे नाव]") }}</strong>,
+    वय अंदाजे <strong>{{ buyer_age | placeholder("____") }}</strong> वर्षे,
+    वडील / पतीचे नाव <strong>{{ buyer_father_or_spouse | placeholder("________________") }}</strong>,
+    राहणार <strong>{{ buyer_address | placeholder("[खरेदीदाराचा पत्ता]") }}</strong>
+    {% if buyer_pan_or_id %}(पॅन / ओळख संदर्भ: <strong>{{ buyer_pan_or_id }}</strong>){% endif %},
+    यांना या दस्तऐवजात पुढे <strong>"खरेदीदार"</strong> असे संबोधले जाईल (त्यांचे वारस व अभिहस्तांकितींसह) दुसऱ्या बाजूला.
+  </p>
+
+  <p class="doc-para">
+    <strong>ज्या अर्थी</strong> विक्रेता हे खालील <strong>मिळकतीच्या वर्णनात (अनुसूची)</strong> नमूद केलेल्या स्थावर मालमत्तेचे एकमेव, पूर्ण व कायदेशीर मालक आणि शांततापूर्ण प्रत्यक्ष ताबेदार आहेत, तसेच सदर मालमत्ता सर्व प्रकारचे बोजे, गहाण, जप्ती किंवा पूर्वीच्या करारांपासून मुक्त आहे; आणि विक्रेत्याने सदर मिळकत एकूण विक्री मोबदला
+    {% if sale_consideration_inr is not none %}
+      <strong>&#8377; {{ sale_consideration_inr | format_inr }}/- ({{ sale_consideration_inr | inr_to_words }})</strong>
+    {% else %}
+      <strong>&#8377; [____________]/- (रुपये ________________ फक्त)</strong>
+    {% endif %}
+    इतक्या रकमेस खरेदीदारास कायमस्वरूपी विक्री व हस्तांतरण करण्याचे ठरविले आहे.
+  </p>
+
+  <h2 class="section-heading">त्या अर्थी हे खरेदीखत खालीलप्रमाणे प्रमाणित करते:</h2>
+  <ol class="clause-list">
+    <li>
+      <strong>मालकी हक्काचे हस्तांतरण:</strong> वरील करारानुसार व एकूण मोबदला
+      {% if sale_consideration_inr is not none %}
+        <strong>&#8377; {{ sale_consideration_inr | format_inr }}/- ({{ sale_consideration_inr | inr_to_words }})</strong>
+      {% else %}
+        <strong>&#8377; [____________]/-</strong>
+      {% endif %}
+      स्वीकारून विक्रेता अनुसूचित मिळकतीचे सर्व मालकी हक्क, अधिकार व हितसंबंध खरेदीदाराच्या नावे कायमस्वरूपी विक्री व हस्तांतरित करीत आहेत.
+    </li>
+    <li>
+      <strong>मोबदल्याची पावती:</strong> एकूण विक्री किंमतीपैकी विक्रेत्याने आगाऊ / बयाणा रक्कम म्हणून
+      {% if advance_paid_inr is not none %}
+        <strong>&#8377; {{ advance_paid_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      आणि उर्वरित रक्कम
+      {% if balance_paid_inr is not none %}
+        <strong>&#8377; {{ balance_paid_inr | format_inr }}/-</strong>
+      {% else %}
+        <strong>&#8377; [________]/-</strong>
+      {% endif %}
+      {% if payment_mode_details %}
+        (भरणा तपशील: <strong>{{ payment_mode_details }}</strong>)
+      {% endif %}
+      अशी पूर्ण व अंतिम रक्कम प्राप्त झाल्याची कबुली दिली असून यापुढे कोणतीही रक्कम येणे बाकी नाही.
+    </li>
+    <li>
+      <strong>ताबा सुपूर्दगी:</strong> विक्रेत्याने आज अनुसूचित मिळकतीचा प्रत्यक्ष, रिकामा व शांततापूर्ण ताबा आणि सर्व मूळ मालकी हक्काची कागदपत्रे खरेदीदारास सुपूर्द केली आहेत.
+    </li>
+    <li>
+      <strong>बोजा-मुक्त हक्क व नुकसानभरपाई हमी:</strong> सदर मिळकत पूर्वीची विक्री, बक्षीस, गहाण, न्यायालयीन जप्ती किंवा थकित कर यांपासून मुक्त असल्याची हमी विक्रेता देत असून, या दस्तऐवजाच्या तारखेपूर्वीच्या कोणत्याही मालकी हक्क त्रुटीमुळे उद्भवणाऱ्या नुकसानीची भरपाई विक्रेत्यास करावी लागेल.
+    </li>
+    <li>
+      <strong>फेरफार (नामांतरण) व कर:</strong> नोंदणी दिनांकापर्यंतची सर्व महापालिका / मालमत्ता कर व वीज देयके विक्रेत्याने व त्यानंतरची देयके खरेदीदाराने भरावीत. मध्य प्रदेशातील संबंधित महानगरपालिका किंवा महसूल तहसील कार्यालयात नामांतरण (फेरफार) करून घेण्यास खरेदीदार पात्र राहतील.
+    </li>
+  </ol>
+
+  <h2 class="section-heading">मिळकतीचे वर्णन (अनुसूची)</h2>
+  <table class="schedule-table">
+    <tbody>
+      <tr>
+        <th>मिळकतीचा तपशील</th>
+        <td>{{ property_description | placeholder("[प्लॉट / घर / जमिनीचे वर्णन]") }}</td>
+      </tr>
+      <tr>
+        <th>खसरा / सर्व्हे / प्लॉट क्रमांक</th>
+        <td>{{ khasra_or_plot_number | placeholder("[खसरा / प्लॉट क्रमांक]") }}</td>
+      </tr>
+      <tr>
+        <th>क्षेत्रफळ (रकबा)</th>
+        <td>
+          {% if area_sqft is not none %}
+            {{ area_sqft }} चौ. फूट (Sq. Ft.)
+          {% else %}
+            [________] चौ. फूट
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>तहसील व जिल्हा</th>
+        <td>{{ tehsil_and_district | placeholder("[तहसील व जिल्हा, मध्य प्रदेश]") }}</td>
+      </tr>
+      <tr>
+        <th>चतुःसीमा</th>
+        <td>
+          <strong>उत्तर:</strong> {{ boundary_north | placeholder("________") }} &nbsp;|&nbsp;
+          <strong>दक्षिण:</strong> {{ boundary_south | placeholder("________") }}<br />
+          <strong>पूर्व:</strong> {{ boundary_east | placeholder("________") }} &nbsp;|&nbsp;
+          <strong>पश्चिम:</strong> {{ boundary_west | placeholder("________") }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="doc-para">
+    <strong>या साक्षीने</strong>, विक्रेता व खरेदीदार यांनी खालील साक्षीदारांच्या समक्ष वरील दिनांक व ठिकाणी या खरेदीखतावर स्वाक्षरी केली आहे.
+  </p>
+
+  <div class="signature-grid">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">विक्रेत्याची स्वाक्षरी</div>
+      <div class="sig-name">{{ seller_name | placeholder("________________") }}</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-role">खरेदीदाराची स्वाक्षरी</div>
+      <div class="sig-name">{{ buyer_name | placeholder("________________") }}</div>
+    </div>
+  </div>
+
+  <div class="witness-section">
+    <h3 class="witness-heading">साक्षीदार:</h3>
+    <div class="signature-grid">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">१. प्रथम साक्षीदार स्वाक्षरी</div>
+        <div class="sig-name">नाव: {{ witness_1_name | placeholder("________________") }}</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-role">२. द्वितीय साक्षीदार स्वाक्षरी</div>
+        <div class="sig-name">नाव: {{ witness_2_name | placeholder("________________") }}</div>
+      </div>
+    </div>
+  </div>
+</article>
